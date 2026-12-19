@@ -1051,50 +1051,63 @@ void main() {
   }
 
   /* ─────────────────────────────────────────────────────────
-     TABS — sliding indicator that moves between tabs
+     TABS — class + aria state only, the line itself is drawn by css
      ───────────────────────────────────────────────────────── */
   function initTabs(root = document) {
     root.querySelectorAll('.tabs').forEach(tabs => {
       if (tabs._muInit) return;
       tabs._muInit = true;
+      const list = () => Array.from(tabs.children).filter(el => el.classList.contains('tab'));
 
-      // inject sliding indicator
-      const ind = document.createElement('div');
-      ind.className = 'tab-indicator';
-      tabs.appendChild(ind);
-
-      function moveIndicator(tab) {
-        const tabsRect = tabs.getBoundingClientRect();
-        const tabRect  = tab.getBoundingClientRect();
-        // no transition on first paint
-        ind.style.left  = (tabRect.left - tabsRect.left) + 'px';
-        ind.style.width = tabRect.width + 'px';
-      }
-
-      // first render — no transition
-      const firstActive = tabs.querySelector('.tab.active');
-      if (firstActive) {
-        ind.style.transition = 'none';
-        requestAnimationFrame(() => {
-          moveIndicator(firstActive);
-          requestAnimationFrame(() => { ind.style.transition = ''; });
+      function sync() {
+        const items = list();
+        if (!items.length) return;
+        const anyOn = items.some(t => t.classList.contains('active'));
+        tabs.setAttribute('role', 'tablist');
+        items.forEach((t, i) => {
+          const on = t.classList.contains('active');
+          t.setAttribute('role', 'tab');
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on || (!anyOn && i === 0) ? 0 : -1;
         });
       }
 
-      tabs.querySelectorAll('.tab').forEach((tab, i) => {
-        tab.addEventListener('click', () => {
-          tabs.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
-          moveIndicator(tab);
-          const panelId = tab.dataset.panel;
-          if (panelId) {
-            document.querySelectorAll('.tab-panel').forEach(p => p.hidden = true);
-            const panel = document.getElementById(panelId);
-            if (panel) panel.hidden = false;
-          }
-          tabs.dispatchEvent(new CustomEvent('mu:tabchange', { detail: { index: i, tab } }));
+      function select(tab) {
+        const items = list();
+        if (!tab || !items.includes(tab)) return;
+        const changed = !tab.classList.contains('active');
+        items.forEach(t => {
+          t.classList.toggle('active', t === tab);
+          const panel = t.dataset.panel && document.getElementById(t.dataset.panel);
+          if (panel) panel.hidden = t !== tab;
         });
+        if (changed) tabs.dispatchEvent(new CustomEvent('mu:tabchange', { bubbles: true, detail: { index: items.indexOf(tab), tab } }));
+      }
+
+      tabs._muSelect = target => select(typeof target === 'number' ? list()[target] : target);
+
+      tabs.addEventListener('click', e => {
+        const tab = e.target.closest('.tab');
+        if (tab && tab.parentElement === tabs) select(tab);
       });
+
+      tabs.addEventListener('keydown', e => {
+        const items = list();
+        const cur = items.indexOf(document.activeElement);
+        if (cur < 0) return;
+        let next;
+        if (e.key === 'ArrowRight') next = (cur + 1) % items.length;
+        else if (e.key === 'ArrowLeft') next = (cur - 1 + items.length) % items.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = items.length - 1;
+        else return;
+        e.preventDefault();
+        items[next].focus();
+        select(items[next]);
+      });
+
+      new MutationObserver(sync).observe(tabs, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+      sync();
     });
   }
 
@@ -4196,6 +4209,7 @@ void main() {
     waveProgress,
     updateSlider,
     pullToRefresh,
+    tabs: { select(el, target) { if (el && el._muSelect) el._muSelect(target); } },
   };
 
   /* Auto-init */
