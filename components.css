@@ -991,7 +991,9 @@ input[type='range'].slider.slider-vert::-moz-range-progress {
   --tab-n: 1;
   --tab-i: 0;
   --tab-on: 0;
-  --tab-press: 0px;
+  --tab-sx: 1;
+  --tab-pv: .5;
+  --tab-stretch: 1.35;
   --tab-max: 8rem;
   --tab-line-w: .55;
   --tab-line-h: 2px;
@@ -1002,9 +1004,9 @@ input[type='range'].slider.slider-vert::-moz-range-progress {
   width: min(100%, calc(var(--tab-n) * var(--tab-max)));
   border-bottom: 0;
   background:
-    linear-gradient(90deg, transparent, var(--tab-line-color) var(--tab-line-fade, 0%), var(--tab-line-color) calc(100% - var(--tab-line-fade, 0%)), transparent)
-      calc((var(--tab-i) + (1 - var(--tab-line-w)) / 2) / (var(--tab-n) - var(--tab-line-w)) * 100%) 100%
-      / calc(100% / var(--tab-n) * var(--tab-line-w)) calc(var(--tab-line-h) * var(--tab-on) + var(--tab-press))
+    linear-gradient(var(--tab-line-color), var(--tab-line-color))
+      calc((var(--tab-i) + (1 - var(--tab-line-w)) / 2 + var(--tab-pv) * var(--tab-line-w) * (1 - var(--tab-sx))) / max(.01, var(--tab-n) - var(--tab-line-w) * var(--tab-sx)) * 100%) 100%
+      / calc(100% / var(--tab-n) * var(--tab-line-w) * var(--tab-sx)) calc(var(--tab-line-h) * var(--tab-on))
       no-repeat,
     linear-gradient(var(--tab-track-color), var(--tab-track-color)) 0 100% / 100% 1px no-repeat;
   transition:
@@ -1026,7 +1028,15 @@ input[type='range'].slider.slider-vert::-moz-range-progress {
 .tabs:has(> .tab:nth-child(6):is(.active, [aria-selected="true"])) { --tab-i: 5; }
 .tabs:has(> .tab:nth-child(7):is(.active, [aria-selected="true"])) { --tab-i: 6; }
 .tabs:has(> .tab:nth-child(8):is(.active, [aria-selected="true"])) { --tab-i: 7; }
-.tabs:has(> .tab:active) { --tab-press: 1px; }
+.tabs:has(> .tab:active) { transition-duration: var(--dur-3); }
+.tabs:has(> .tab:nth-child(1):active) { --tab-sx: var(--tab-stretch); --tab-pv: clamp(0, calc(.5 + 0 - var(--tab-i)), 1); }
+.tabs:has(> .tab:nth-child(2):active) { --tab-sx: var(--tab-stretch); --tab-pv: clamp(0, calc(.5 + 1 - var(--tab-i)), 1); }
+.tabs:has(> .tab:nth-child(3):active) { --tab-sx: var(--tab-stretch); --tab-pv: clamp(0, calc(.5 + 2 - var(--tab-i)), 1); }
+.tabs:has(> .tab:nth-child(4):active) { --tab-sx: var(--tab-stretch); --tab-pv: clamp(0, calc(.5 + 3 - var(--tab-i)), 1); }
+.tabs:has(> .tab:nth-child(5):active) { --tab-sx: var(--tab-stretch); --tab-pv: clamp(0, calc(.5 + 4 - var(--tab-i)), 1); }
+.tabs:has(> .tab:nth-child(6):active) { --tab-sx: var(--tab-stretch); --tab-pv: clamp(0, calc(.5 + 5 - var(--tab-i)), 1); }
+.tabs:has(> .tab:nth-child(7):active) { --tab-sx: var(--tab-stretch); --tab-pv: clamp(0, calc(.5 + 6 - var(--tab-i)), 1); }
+.tabs:has(> .tab:nth-child(8):active) { --tab-sx: var(--tab-stretch); --tab-pv: clamp(0, calc(.5 + 7 - var(--tab-i)), 1); }
 .tabs-bar { border-bottom: 1px solid var(--color-outline-variant); }
 .tabs-bar > .tabs:has(> .tab) { --tab-track-color: transparent; margin-bottom: -1px; }
 .tab {
@@ -1669,8 +1679,8 @@ html[data-mu-design="glassy"].mu-noblur *::after {
 [data-mu-design="glassy"] .btn-icon-filled.active,
 [data-mu-design="glassy"] .cbtn.active { box-shadow: var(--glass-spec-panel); }
 /* tabs */
-[data-mu-design="glassy"] .tabs-bar { border-image: linear-gradient(90deg, color-mix(in oklch, var(--color-primary) 35%, rgba(255,255,255,.2)), transparent 75%) 1; }
-[data-mu-design="glassy"] .tabs:has(> .tab) { --tab-track-color: transparent; --tab-max: 6rem; --tab-line-h: 3px; --tab-line-w: .7; --tab-line-fade: 35%; }
+[data-mu-design="glassy"] .tabs-bar { border-bottom-color: color-mix(in oklch, var(--color-on-surface) 14%, transparent); }
+[data-mu-design="glassy"] .tabs:has(> .tab) { --tab-track-color: transparent; --tab-max: 6rem; --tab-line-h: 3px; --tab-line-w: .7; }
 [data-mu-design="glassy"] .tabs > .tab { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 [data-mu-design="glassy"] .segmented-btn { background: var(--glass-bg) !important; box-shadow: var(--glass-spec-panel); }
 @media (hover: hover) {
@@ -2212,7 +2222,7 @@ body.design-glassy select optgroup {
   background: var(--trm-green-faint) !important;
   color: var(--trm-green) !important; border: 1px solid var(--trm-border) !important;
 }
-[data-mu-design="terminal"] .tabs:has(> .tab) { --tab-line-color: var(--trm-green); --tab-track-color: var(--trm-border); --tab-line-w: .95; transition: none; }
+[data-mu-design="terminal"] .tabs:has(> .tab) { --tab-line-color: var(--trm-green); --tab-track-color: var(--trm-border); --tab-line-w: .7; transition: none; }
 [data-mu-design="terminal"] .tabs > .tab.active { background: none !important; border: none !important; }
 /* buttons */
 [data-mu-design="terminal"] .btn-filled {
