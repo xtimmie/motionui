@@ -992,12 +992,13 @@ input[type='range'].slider.slider-vert::-moz-range-progress {
 @property --tab-pv { syntax: '<number>'; inherits: true; initial-value: 0.5; }
 .tabs:has(> .tab) {
   --tab-n: 1;
-  --tab-i: 0;
+  --tab-ai: 0;
+  --tab-i: var(--tab-ai);
   --tab-on: 0;
   --tab-sx: 1;
   --tab-pv: .5;
-  --tab-stretch: 1.024;
-  --tab-overshoot: .25;
+  --tab-stretch: 1.012;
+  --tab-overshoot: 1;
   --tab-max: 8rem;
   --tab-line-w: .55;
   --tab-line-h: 2px;
@@ -1026,27 +1027,27 @@ input[type='range'].slider.slider-vert::-moz-range-progress {
 .tabs:has(> .tab:nth-child(6)) { --tab-n: 6; }
 .tabs:has(> .tab:nth-child(7)) { --tab-n: 7; }
 .tabs:has(> .tab:nth-child(8)) { --tab-n: 8; }
-.tabs:has(> .tab:nth-child(2):is(.active, [aria-selected="true"])) { --tab-i: 1; }
-.tabs:has(> .tab:nth-child(3):is(.active, [aria-selected="true"])) { --tab-i: 2; }
-.tabs:has(> .tab:nth-child(4):is(.active, [aria-selected="true"])) { --tab-i: 3; }
-.tabs:has(> .tab:nth-child(5):is(.active, [aria-selected="true"])) { --tab-i: 4; }
-.tabs:has(> .tab:nth-child(6):is(.active, [aria-selected="true"])) { --tab-i: 5; }
-.tabs:has(> .tab:nth-child(7):is(.active, [aria-selected="true"])) { --tab-i: 6; }
-.tabs:has(> .tab:nth-child(8):is(.active, [aria-selected="true"])) { --tab-i: 7; }
+.tabs:has(> .tab:nth-child(2):is(.active, [aria-selected="true"])) { --tab-ai: 1; }
+.tabs:has(> .tab:nth-child(3):is(.active, [aria-selected="true"])) { --tab-ai: 2; }
+.tabs:has(> .tab:nth-child(4):is(.active, [aria-selected="true"])) { --tab-ai: 3; }
+.tabs:has(> .tab:nth-child(5):is(.active, [aria-selected="true"])) { --tab-ai: 4; }
+.tabs:has(> .tab:nth-child(6):is(.active, [aria-selected="true"])) { --tab-ai: 5; }
+.tabs:has(> .tab:nth-child(7):is(.active, [aria-selected="true"])) { --tab-ai: 6; }
+.tabs:has(> .tab:nth-child(8):is(.active, [aria-selected="true"])) { --tab-ai: 7; }
 .tabs:has(> .tab:active) {
   transition:
     --tab-i var(--dur-6) var(--ease-spring-soft),
     --tab-sx var(--dur-4) cubic-bezier(.3, .8, .3, 1),
     --tab-pv 0s;
 }
-.tabs:has(> .tab:nth-child(1):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(0 - var(--tab-i)), 1) * (.5 + var(--tab-overshoot))); }
-.tabs:has(> .tab:nth-child(2):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(1 - var(--tab-i)), 1) * (.5 + var(--tab-overshoot))); }
-.tabs:has(> .tab:nth-child(3):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(2 - var(--tab-i)), 1) * (.5 + var(--tab-overshoot))); }
-.tabs:has(> .tab:nth-child(4):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(3 - var(--tab-i)), 1) * (.5 + var(--tab-overshoot))); }
-.tabs:has(> .tab:nth-child(5):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(4 - var(--tab-i)), 1) * (.5 + var(--tab-overshoot))); }
-.tabs:has(> .tab:nth-child(6):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(5 - var(--tab-i)), 1) * (.5 + var(--tab-overshoot))); }
-.tabs:has(> .tab:nth-child(7):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(6 - var(--tab-i)), 1) * (.5 + var(--tab-overshoot))); }
-.tabs:has(> .tab:nth-child(8):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(7 - var(--tab-i)), 1) * (.5 + var(--tab-overshoot))); }
+.tabs:has(> .tab:nth-child(1):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(0 - var(--tab-ai)), 1) * (.5 + var(--tab-overshoot))); }
+.tabs:has(> .tab:nth-child(2):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(1 - var(--tab-ai)), 1) * (.5 + var(--tab-overshoot))); }
+.tabs:has(> .tab:nth-child(3):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(2 - var(--tab-ai)), 1) * (.5 + var(--tab-overshoot))); }
+.tabs:has(> .tab:nth-child(4):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(3 - var(--tab-ai)), 1) * (.5 + var(--tab-overshoot))); }
+.tabs:has(> .tab:nth-child(5):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(4 - var(--tab-ai)), 1) * (.5 + var(--tab-overshoot))); }
+.tabs:has(> .tab:nth-child(6):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(5 - var(--tab-ai)), 1) * (.5 + var(--tab-overshoot))); }
+.tabs:has(> .tab:nth-child(7):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(6 - var(--tab-ai)), 1) * (.5 + var(--tab-overshoot))); }
+.tabs:has(> .tab:nth-child(8):active) { --tab-sx: var(--tab-stretch); --tab-pv: calc(.5 + clamp(-1, calc(7 - var(--tab-ai)), 1) * (.5 + var(--tab-overshoot))); }
 .tabs-bar { border-bottom: 1px solid var(--color-outline-variant); }
 .tabs-bar > .tabs:has(> .tab) { --tab-track-color: transparent; margin-bottom: -1px; }
 .tab {
@@ -1058,6 +1059,7 @@ input[type='range'].slider.slider-vert::-moz-range-progress {
   position: relative; overflow: hidden;
   border: none; background: none;
   border-radius: var(--radius-md) var(--radius-md) 0 0;
+  clip-path: inset(0 0 var(--tab-line-h, 2px) 0);
   -webkit-tap-highlight-color: transparent;
   transition:
     color   var(--dur-4) var(--ease-spring-soft),
