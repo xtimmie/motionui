@@ -997,7 +997,7 @@ input[type='range'].slider.slider-vert::-moz-range-progress {
   --tab-on: 0;
   --tab-sx: 1;
   --tab-pv: .5;
-  --tab-stretch: 1.012;
+  --tab-stretch: 1.02;
   --tab-overshoot: 1;
   --tab-max: 8rem;
   --tab-snap: 0px;
